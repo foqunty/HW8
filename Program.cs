@@ -2,19 +2,23 @@
 
 namespace HW8
 {
-    // 1. Fuel types
-    enum FuelType { Petrol, Diesel, Electric }
+    // yakit turleri
+    enum FuelType
+    {
+        Petrol,
+        Diesel,
+        Electric
+    }
 
-    // 2. Base class
     class Vehicle
     {
-        public string Brand { get; set; }
-        public string Model { get; set; }
-        public int Year { get; set; }
-        public FuelType Fuel { get; set; }
+        public string Brand;
+        public string Model;
+        public int Year;
+        public FuelType Fuel;
 
-        // 6. Number of vehicles created
-        public static int Count { get; private set; }
+        // kac tane arac olusturuldugunu tutar
+        public static int Count = 0;
 
         public Vehicle(string brand, string model, int year, FuelType fuel)
         {
@@ -25,79 +29,73 @@ namespace HW8
             Count++;
         }
 
-        // 3. General engine start message
         public virtual void StartEngine()
         {
-            Console.WriteLine($"{Brand} {Model}: Engine is starting...");
+            Console.WriteLine("Vehicle engine started.");
         }
 
-        // 5. Returns e.g. "Togg T10X (2024, Electric)"
         public string Info()
         {
-            return $"{Brand} {Model} ({Year}, {Fuel})";
+            return Brand + " " + Model + " (" + Year + ", " + Fuel + ")";
         }
     }
 
-    // 4. Derived classes
     class Car : Vehicle
     {
-        public Car(string brand, string model, int year, FuelType fuel)
-            : base(brand, model, year, fuel) { }
+        public Car(string brand, string model, int year, FuelType fuel) : base(brand, model, year, fuel)
+        {
+        }
 
         public override void StartEngine()
         {
-            if (Fuel == FuelType.Electric)
-                Console.WriteLine($"{Brand} {Model}: Silent electric motor is ready. Bzzz...");
-            else
-                Console.WriteLine($"{Brand} {Model}: Car engine starts. Vroom!");
+            Console.WriteLine("Car engine started. Vroom!");
         }
     }
 
     class Truck : Vehicle
     {
-        public Truck(string brand, string model, int year, FuelType fuel)
-            : base(brand, model, year, fuel) { }
+        public Truck(string brand, string model, int year, FuelType fuel) : base(brand, model, year, fuel)
+        {
+        }
 
         public override void StartEngine()
         {
-            Console.WriteLine($"{Brand} {Model}: Heavy truck engine roars. BRRRUMM!");
+            Console.WriteLine("Truck engine started. Brrrum!");
         }
     }
 
     class Motorcycle : Vehicle
     {
-        public Motorcycle(string brand, string model, int year, FuelType fuel)
-            : base(brand, model, year, fuel) { }
+        public Motorcycle(string brand, string model, int year, FuelType fuel) : base(brand, model, year, fuel)
+        {
+        }
 
         public override void StartEngine()
         {
-            Console.WriteLine($"{Brand} {Model}: Motorcycle engine revs. Vrrrm vrrrm!");
+            Console.WriteLine("Motorcycle engine started. Vrrr!");
         }
     }
 
     class Program
     {
-        static void Main()
+        static void Main(string[] args)
         {
-            // 7. Fleet
-            Vehicle[] fleet =
-            {
-                new Car("Togg", "T10X", 2024, FuelType.Electric),
-                new Car("Fiat", "Egea", 2022, FuelType.Petrol),
-                new Truck("Ford", "F-MAX", 2023, FuelType.Diesel),
-                new Motorcycle("Yamaha", "MT-07", 2021, FuelType.Petrol)
-            };
+            Vehicle[] fleet = new Vehicle[4];
+            fleet[0] = new Car("Togg", "T10X", 2024, FuelType.Electric);
+            fleet[1] = new Car("Fiat", "Egea", 2022, FuelType.Petrol);
+            fleet[2] = new Truck("Ford", "F-MAX", 2023, FuelType.Diesel);
+            fleet[3] = new Motorcycle("Yamaha", "MT-07", 2021, FuelType.Petrol);
 
-            Console.WriteLine("=== Transportation Company Fleet ===\n");
-
-            foreach (Vehicle vehicle in fleet)
+            foreach (Vehicle v in fleet)
             {
-                Console.WriteLine(vehicle.Info());
-                vehicle.StartEngine();
+                Console.WriteLine(v.Info());
+                v.StartEngine();
                 Console.WriteLine();
             }
 
-            Console.WriteLine($"Total vehicles created: {Vehicle.Count}");
+            Console.WriteLine("Total vehicles: " + Vehicle.Count);
+
+            Console.ReadLine();
         }
     }
 }
