@@ -2,7 +2,6 @@
 
 namespace HW8
 {
-    // yakit turleri
     enum FuelType
     {
         Petrol,
@@ -17,7 +16,6 @@ namespace HW8
         public int Year;
         public FuelType Fuel;
 
-        // kac tane arac olusturuldugunu tutar
         public static int Count = 0;
 
         public Vehicle(string brand, string model, int year, FuelType fuel)
